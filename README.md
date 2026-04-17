@@ -1,13 +1,8 @@
-# ozzo-validation
-
-[![GoDoc](https://godoc.org/github.com/go-ozzo/ozzo-validation?status.png)](http://godoc.org/github.com/go-ozzo/ozzo-validation)
-[![Build Status](https://travis-ci.org/go-ozzo/ozzo-validation.svg?branch=master)](https://travis-ci.org/go-ozzo/ozzo-validation)
-[![Coverage Status](https://coveralls.io/repos/github/go-ozzo/ozzo-validation/badge.svg?branch=master)](https://coveralls.io/github/go-ozzo/ozzo-validation?branch=master)
-[![Go Report](https://goreportcard.com/badge/github.com/go-ozzo/ozzo-validation)](https://goreportcard.com/report/github.com/go-ozzo/ozzo-validation)
+# ozzo-validation-tng
 
 ## Description
 
-ozzo-validation is a Go package that provides configurable and extensible data validation capabilities.
+ozzo-validation-tng is a Go package that provides configurable and extensible data validation capabilities.
 It has the following features:
 
 * use normal programming constructs rather than error-prone struct tags to specify how data should be validated.
@@ -23,7 +18,7 @@ For an example on how this library is used in an application, please refer to [g
 
 ## Requirements
 
-Go 1.13 or above.
+Go 1.26 or above.
 
 
 ## Getting Started
@@ -38,7 +33,7 @@ or `validation.ValidateStruct()` to validate the value.
 Run the following command to install the package:
 
 ```
-go get github.com/go-ozzo/ozzo-validation
+go get github.com/theoriginalstove/ozzo-validation-tng
 ```
 
 ### Validating a Simple Value
@@ -51,8 +46,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/go-ozzo/ozzo-validation/v4"
-	"github.com/go-ozzo/ozzo-validation/v4/is"
+	"github.com/theoriginalstove/ozzo-validation-tng"
+	"github.com/theoriginalstove/ozzo-validation-tng/is"
 )
 
 func main() {
@@ -701,3 +696,5 @@ Below is the whole list of the rules provided by the `is` package:
 ## Credits
 
 The `is` sub-package wraps the excellent validators provided by the [govalidator](https://github.com/asaskevich/govalidator) package.
+
+This is a maintained fork of [go-ozzo/ozzo-validation](https://github.com/go-ozzo/ozzo-validation).
