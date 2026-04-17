@@ -4,13 +4,15 @@
 
 package validation
 
+import "slices"
+
 // ErrNotInInvalid is the error that returns when a value is in a list.
 var ErrNotInInvalid = NewError("validation_not_in_invalid", "must not be in list")
 
 // NotIn returns a validation rule that checks if a value is absent from the given list of values.
 // Note that the value being checked and the possible range of values must be of the same type.
 // An empty value is considered valid. Use the Required rule to make sure a value is not empty.
-func NotIn(values ...interface{}) NotInRule {
+func NotIn(values ...any) NotInRule {
 	return NotInRule{
 		elements: values,
 		err:      ErrNotInInvalid,
@@ -19,21 +21,19 @@ func NotIn(values ...interface{}) NotInRule {
 
 // NotInRule is a validation rule that checks if a value is absent from the given list of values.
 type NotInRule struct {
-	elements []interface{}
+	elements []any
 	err      Error
 }
 
 // Validate checks if the given value is valid or not.
-func (r NotInRule) Validate(value interface{}) error {
+func (r NotInRule) Validate(value any) error {
 	value, isNil := Indirect(value)
 	if isNil || IsEmpty(value) {
 		return nil
 	}
 
-	for _, e := range r.elements {
-		if e == value {
-			return r.err
-		}
+	if slices.Contains(r.elements, value) {
+		return r.err
 	}
 	return nil
 }

@@ -1,6 +1,6 @@
 module github.com/theoriginalstove/ozzo-validation-tng
 
-go 1.26
+go 1.26.1
 
 require (
 	github.com/asaskevich/govalidator v0.0.0-20200108200545-475eaeb16496
